@@ -83,6 +83,38 @@ public class Lista<E> implements Iterable<E> {
     public E get(int indice) {
         return noEm(indice).elemento;
     }
+    /**
+     * Substitui o item da posição passada e devolve o antigo.
+     * Custo: O(n).
+     */
+    public E set(int indice, E elemento) {
+        No<E> no = noEm(indice);
+        E antigo = no.elemento;
+        no.elemento = elemento;
+        return antigo;
+    }
+
+    /**
+     * Remove e devolve o item da posição passada.
+     * Custo: O(n) para achar o nó; religar os ponteiros é O(1).
+     */
+    public E remove(int indice) {
+        No<E> no = noEm(indice);
+        if (no.anterior == null) {
+            inicio = no.proximo;
+        } else {
+            no.anterior.proximo = no.proximo;
+        }
+        if (no.proximo == null) {
+            fim = no.anterior;
+        } else {
+            no.proximo.anterior = no.anterior;
+        }
+        no.anterior = null;
+        no.proximo = null;
+        tamanho--;
+        return no.elemento;
+    }
 
     public int size() {
         return tamanho;
