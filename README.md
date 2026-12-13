@@ -16,6 +16,7 @@ equipe, do zero, genéricas: **Lista**, **Pilha** e **Fila**.
 | Pedro Paulo de Oliveira Damasceno | 202606840030 |
 | Luciano Farias Alves | 202606840026 |
 | Edinaldo Miléo Sá | 202606840031 |
+| Ezequiel do Carmo Santos | 202606840019 |
 
 ## Como compilar, testar e executar
 
